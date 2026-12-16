@@ -19,5 +19,5 @@ int	    ft_atoi(const char *str);
 int     ft_check_duplicates(int *arr);
 t_stack *ft_newnode(int val);
 void	ft_lstadd_front(t_stack **lst, t_stack *new);
-
+void	faileur(void);
 #endif

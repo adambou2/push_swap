@@ -44,10 +44,10 @@ int main(int ac, char **av)
 
 
 
-    printf ("%d", stack_a->value);
-    printf ("%d", stack_a->next->value);
-    printf ("%d", stack_a->next->next->value);
-    printf ("%d", stack_a->next->next->next->value);
+    printf ("%d ", stack_a->value);
+    printf ("%d ", stack_a->next->value);
+    printf ("%d ", stack_a->next->next->value);
+    // printf ("%d ", stack_a->next->next->next->value);
     
     // for (int u = 0; u < o; u++)
     //     printf("%d ", stack[u]);

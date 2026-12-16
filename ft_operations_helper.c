@@ -27,7 +27,7 @@ void    ft_remove_last(t_stack **lst)
     tmp->next = NULL;
 }
 
-t_stack *ft_newnode(int val)
+t_stack *ft_newnode(t_stack **lst, int val)
 {
     t_stack *node;
 
@@ -35,6 +35,6 @@ t_stack *ft_newnode(int val)
     if (!node)
         return (NULL);
     node->value = val;
-    node->next = NULL;
+    node->next = *lst;
     return (node);
 }
