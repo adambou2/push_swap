@@ -21,5 +21,7 @@ int	    ft_atoi(const char *str);
 int     ft_check_duplicates(int *arr);
 t_stack *ft_newnode(int val);
 void	ft_lstadd_front(t_stack **lst, t_stack *new);
+size_t	ft_size(t_stack *stack);
+void	ft_index(t_stack *stack);
 void	faileur(void);
 #endif
