@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 22:44:19 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/24 15:35:15 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/24 23:17:04 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,12 +39,22 @@ size_t	ft_sqrt(size_t n)
 	return (i - 1);
 }
 
-size_t	ft_chunk_size(size_t size)
+size_t	chunk_range(size_t size, size_t index)
 {
-	size_t	chunk;
+	size_t	max;
+	size_t	min;
+	size_t	count;
+	size_t	chunk_size;
+	size_t	i;
 
-	chunk = ft_sqrt(size);
-	if (chunk == 0)
+	i = index;
+	count = ft_sqrt(size);
+	if (count == 0)
 		return (0);
-	return ((size + chunk - 1) / chunk);
+	chunk_size = (size + count - 1) / count;
+	min = count * chunk_size;
+	max = min + chunk_size - 1;
+	if (i >= min && i <= max)
+		return (1);
+	return (0);
 }
