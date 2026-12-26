@@ -1,23 +1,35 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   validation_one.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/26 00:10:12 by abouhou           #+#    #+#             */
+/*   Updated: 2026/12/26 00:11:35 by abouhou          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-int ft_valid_number(char *str)
+int	ft_valid_number(char *str)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    while ((str[i] >= 9 && str[i] <= 13) || str[i] == ' ')
-        i++;
-    if (str[i] == '+' || str[i] == '-')
-        i++;
-    if (!str[i])
-        return (0);
-    while (str[i])
-    {
-        if (str[i] > '9' || str[i] < '0')
-            return (0);
-        i++;
-    }
-    return (1);
+	i = 0;
+	while ((str[i] >= 9 && str[i] <= 13) || str[i] == ' ')
+		i++;
+	if (str[i] == '+' || str[i] == '-')
+		i++;
+	if (!str[i])
+		return (0);
+	while (str[i])
+	{
+		if (str[i] > '9' || str[i] < '0')
+			return (0);
+		i++;
+	}
+	return (1);
 }
 
 int	ft_atoi(const char *str)
@@ -32,7 +44,7 @@ int	ft_atoi(const char *str)
 	while ((str[i] <= 13 && str[i] >= 9) || (str[i] == 32))
 		i++;
 	if (str[i] == '-' || str[i] == '+')
-	{	
+	{
 		if (str[i] == '-')
 			sign = -sign;
 		i++;
@@ -46,9 +58,9 @@ int	ft_atoi(const char *str)
 	return ((int)res * sign);
 }
 
-int ft_check_duplicates(int *arr, size_t count)
+int	ft_check_duplicates(int *arr, size_t count)
 {
-	int i;
+	int	i;
 	int	j;
 
 	i = 0;

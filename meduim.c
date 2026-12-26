@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 14:34:55 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/25 15:56:18 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/25 23:20:44 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 size_t	ft_chunk_size(size_t size)
 {
 	size_t	count;
-	
+
 	count = ft_sqrt(size);
 	if (count == 0)
 		return (0);
@@ -38,10 +38,12 @@ void	meduim(t_stack *stack_a, t_stack *stack_b)
 	{
 		while (j < size)
 		{
-			if (chunk_range(i, stack_a->index, chunk_size) && current != stack_a)
+			if (chunk_range(i, stack_a->index, chunk_size)
+				&& current != stack_a)
 				ra(current);
-			if (chunk_range(i, stack_a->index, chunk_size) && current == stack_a)
-				pb(stack_a, stack_b);	
+			if (chunk_range(i, stack_a->index, chunk_size)
+				&& current == stack_a)
+				pb(stack_a, stack_b);
 		}
 		i++;
 	}
