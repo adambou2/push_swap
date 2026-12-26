@@ -12,37 +12,49 @@
 
 #include "push_swap.h"
 
-size_t	ft_chunk_size(size_t size)
+static size_t	ft_chunk_size(size_t size)
 {
 	size_t	count;
-	
+
 	count = ft_sqrt(size);
 	if (count == 0)
 		return (0);
 	return ((size + count - 1) / count);
 }
 
-void	meduim(t_stack *stack_a, t_stack *stack_b)
+void	push_to_b(size_t chunk_size, size_t size,
+	t_stack *stack_a, t_stack *stack_b)
 {
 	size_t	i;
-	size_t	j;
-	size_t	size;
-	size_t	chunk_size;
 	t_stack	*current;
 
+	current = stack_a;
 	i = 0;
-	size = ft_size(stack_a);
-	ft_index(stack_a);
-	chunk_size = ft_chunk_size(size);
-	while (i < chunk_size)
+	while (i * chunk_size < size)
 	{
-		while (j < size)
+		while (1)
 		{
-			if (chunk_range(i, stack_a->index, chunk_size) && current != stack_a)
-				ra(current);
-			if (chunk_range(i, stack_a->index, chunk_size) && current == stack_a)
-				pb(stack_a, stack_b);	
+			if (chunk_range(i, stack_a->index, chunk_size)
+				&& current != stack_a)
+				pb(stack_a, stack_b);
+			else
+				ra(stack_a);
+				current = current->next;
+			if (current == stack_a)
+				break ;
 		}
 		i++;
 	}
+}
+
+void	meduim(t_stack *stack_a, t_stack *stack_b)
+{
+	size_t	size;
+	size_t	chunk_size;
+
+	size = ft_size(stack_a);
+	ft_index(stack_a);
+	chunk_size = ft_chunk_size(size);
+	push_to_b(chunk_size, size, stack_a, stack_b);
+	push_to_a();
 }
