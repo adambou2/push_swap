@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 23:36:45 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/25 23:46:52 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/26 15:58:03 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,12 @@ int	main(int ac, char **av)
 	{
 		j = 0;
 		arr = ft_split(av[i++], ' ');
-		while (arr[j++])
-			count ++;
+		while (arr[j])
+		{
+			free(arr[j++]);
+			count++;
+		}
+		free(arr);
 	}
 	/* COUNT TEST
 printf ("%d", count);*/
