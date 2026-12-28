@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 02:20:41 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/28 03:14:59 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/28 19:45:27 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ t_stack	*get_last(t_stack *stack)
 	return (stack);
 }
 
-int	find_node(t_stack *stack, int min, int max)
+int	find_pos(t_stack *stack, int min, int max)
 {
 	int		i;
 	t_stack	*top;

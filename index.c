@@ -6,25 +6,11 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:45:21 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/21 22:51:21 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/28 22:59:17 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static void	init(t_stack *stack)
-{
-	t_stack	*current;
-
-	current = stack;
-	while (1)
-	{
-		current->index = -1;
-		current = current->next;
-		if (current == stack)
-			break ;
-	}
-}
 
 static void	assign_index(t_stack *stack)
 {
@@ -34,19 +20,17 @@ static void	assign_index(t_stack *stack)
 	size_t	i;
 
 	i = 0;
-	size = ft_size(stack);
+	size = stack_size(stack);
 	while (i < size)
 	{
 		current = stack;
 		small = NULL;
-		while (1)
+		while (current)
 		{
 			if (current->index == -1
 				&& (small == NULL || small->value > current->value))
 				small = current;
 			current = current->next;
-			if (current == stack)
-				break ;
 		}
 		small->index = i;
 		i++;
@@ -55,8 +39,16 @@ static void	assign_index(t_stack *stack)
 
 void	ft_index(t_stack *stack)
 {
+	t_stack	*current;
+
+	
 	if (!stack)
 		return ;
-	init(stack);
+	current = stack;
+	while (current)
+	{
+		current->index = -1;
+		current = current->next;
+	}
 	assign_index(stack);
 }
