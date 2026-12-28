@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_valid_number.c                                  :+:      :+:    :+:   */
+/*   validation_one.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/21 22:54:15 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/21 23:06:45 by abouhou          ###   ########.fr       */
+/*   Created: 2026/12/26 00:10:12 by abouhou           #+#    #+#             */
+/*   Updated: 2026/12/26 00:11:35 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,26 +51,28 @@ int	ft_atoi(const char *str)
 	}
 	while (str[i] <= '9' && str[i] >= '0')
 	{
+		res = res * 10 + (str[i++] - '0');
 		if (res * sign > INT_MAX || res * sign < INT_MIN)
 			faileur();
-		res = res * 10 + (str[i++] - '0');
 	}
 	return ((int)res * sign);
 }
 
-int	ft_check_duplicates(int *arr)
+int	ft_check_duplicates(int *arr, size_t count)
 {
 	int	i;
 	int	j;
 
 	i = 0;
-	while (arr[i])
+	while (i < count)
 	{
 		j = i + 1;
-		while (arr[j] && arr[i] != arr[j])
+		while (j < count)
+		{
+			if (arr[j] == arr[i])
+				return (0);
 			j++;
-		if (arr[j] == arr[i])
-			return (0);
+		}
 		i++;
 	}
 	return (1);
@@ -78,6 +80,6 @@ int	ft_check_duplicates(int *arr)
 
 void	faileur(void)
 {
-	write (2, "Error", 5);
+	write (2, "Error\n", 6);
 	exit (EXIT_FAILURE);
 }
