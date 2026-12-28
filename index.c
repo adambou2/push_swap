@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:45:21 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/28 22:59:17 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/28 23:02:32 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ void	ft_index(t_stack *stack)
 {
 	t_stack	*current;
 
-	
 	if (!stack)
 		return ;
 	current = stack;
