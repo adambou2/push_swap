@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 00:02:50 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/28 22:57:14 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/29 09:30:52 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,11 @@ void	ft_index(t_stack *stack);
 int		ft_atoi(const char *str);
 t_stack	*get_last(t_stack *stack);
 size_t	stack_size(t_stack *stack);
-void	ft_push_a(t_stack **stack_a);
-void	ft_push_b(t_stack **stack_b);
 int		ft_valid_number(char *str);
 size_t	ft_chunk_size(size_t size);
 void	ft_swap_a(t_stack **stack_a);
 void	ft_swap_b(t_stack **stack_b);
+int		stack_sorted(t_stack *stack);
 void	ft_rotate_a(t_stack **stack_a);
 void	ft_rotate_b(t_stack **stack_b);
 char	**ft_split(char const *s, char c);
@@ -50,7 +49,10 @@ int		ft_check_duplicates(int *arr, size_t count);
 void	meduim(t_stack **stack_a, t_stack **stack_b);
 void	ft_lstadd_front(t_stack **lst, t_stack *new);
 void	ft_lstadd_back(t_stack **stack, t_stack *new);
+void	ft_push_a(t_stack **stack_a, t_stack **stack_b);
+void	ft_push_b(t_stack **stack_b, t_stack **stack_b);
 void	ft_swap_both(t_stack **stack_a, t_stack **stack_b);
 void	ft_rotate_both(t_stack **stack_a, t_stack **stack_b);
 void	ft_reverse_rotate_both(t_stack **stack_a, t_stack **stack_b);
+void	simple_algo(t_stack **stack_a, t_stack **stack_b, size_t size);
 #endif

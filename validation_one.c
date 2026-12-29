@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/26 00:10:12 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/26 00:11:35 by abouhou          ###   ########.fr       */
+/*   Created: 2026/12/29 09:47:41 by abouhou           #+#    #+#             */
+/*   Updated: 2026/12/29 09:47:41 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	ft_atoi(const char *str)
 {
 	int			i;
 	int			sign;
-	long		res;
+	long long	res;
 
 	i = 0;
 	res = 0;
@@ -58,24 +58,26 @@ int	ft_atoi(const char *str)
 	return ((int)res * sign);
 }
 
-int	ft_check_duplicates(int *arr, size_t count)
+void	ft_check_duplicates(t_stack *stack_a)
 {
-	int	i;
-	int	j;
+	t_stack	*head;
+	t_stack	*temp;
 
-	i = 0;
-	while (i < count)
+	head = stack_a;
+	while (head)
 	{
-		j = i + 1;
-		while (j < count)
+		temp = head->next;
+		while (temp)
 		{
-			if (arr[j] == arr[i])
-				return (0);
-			j++;
+			if (head->val == temp->val)
+			{
+				write (2, "Error\n", 6);
+				exit (EXIT_FAILURE);
+			}
+			temp = temp->next;
 		}
-		i++;
+		head = head->next;
 	}
-	return (1);
 }
 
 void	faileur(void)
