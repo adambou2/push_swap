@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 00:02:50 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/30 18:35:05 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/30 19:01:37 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,11 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <limits.h>
+# include <string.h>
 
 typedef struct s_stack
 {
-	int				value;
+	int				val;
 	int				index;
 	struct s_stack	*next;
 	struct s_stack	*prev;
@@ -48,12 +49,11 @@ double  compute_disorder(t_stack *stack);
 char	**ft_split(char const *s, char c);
 void	ft_reverse_rotate_a(t_stack **stack_a);
 void	ft_reverse_rotate_b(t_stack **stack_b);
-double	compute_disorder(int *stack, size_t size);
 int		find_pos(t_stack *stack, int min, int max);
-int		ft_check_duplicates(int *arr, size_t count);
-void	meduim(t_stack **stack_a, t_stack **stack_b);
+void	ft_check_duplicates(t_stack *stack_a);
+void	medium(t_stack **stack_a, t_stack **stack_b);
 void	ft_lstadd_front(t_stack **lst, t_stack *new);
-void	ft_lstadd_back(t_stack **stack, t_stack *new);
+void	ft_lstadd_back(t_stack ***stack, t_stack *new);
 void	complex(t_stack **stack_a, t_stack **stack_b);
 void	ft_push_a(t_stack **stack_a, t_stack **stack_b);
 void	ft_push_b(t_stack **stack_a, t_stack **stack_b);

@@ -26,7 +26,7 @@ int main(int ac, char **av)
 
 	stack_a = NULL;
 	stack_b = NULL;
-	strat == 0;
+	strat = 0;
 	if (ac < 2)
 		return (0);
 	count = count_args(ac, av);
@@ -36,13 +36,13 @@ int main(int ac, char **av)
 	ft_check_duplicates(stack_a);
 	choose_algo(&stack_a, &stack_b, stack_size(stack_a), strat);
 	// // DEBUGGING
-	// t_stack *test = stack_a;
-	// while (test)
-	// {
-	//	 printf("%d ", test->val);
-	//	 test = test->next;
-	// }
-	// printf("\n");
+	t_stack *test = stack_a;
+	while (test)
+	{
+		 printf("%d ", test->val);
+		 test = test->next;
+	}
+	printf("\n");
 	ft_lstclear(stack_a);
 	ft_lstclear(stack_b);
 }

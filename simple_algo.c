@@ -1,12 +1,18 @@
 #include "push_swap.h"
 
+static void    ft_minimum(t_stack **stack_a, size_t *track);
+static void    three_numbers(t_stack **stack);
+
 void    simple_algo(t_stack **stack_a, t_stack **stack_b, size_t sta_size)
 {
     size_t  i;
     size_t track;
 
     if (sta_size == 3)
-        return (three_numbers(stack_a));
+	{
+		three_numbers(stack_a);
+        return ;
+	}
     while (*stack_a)
     {
         i = 0;

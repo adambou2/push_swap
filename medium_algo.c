@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 14:34:55 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/30 16:26:08 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/30 18:49:29 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static void	push_to_a(t_stack **stack_a, t_stack **stack_b)
 	}
 }
 
-void	meduim(t_stack **stack_a, t_stack **stack_b)
+void	medium(t_stack **stack_a, t_stack **stack_b)
 {
 	int	chunk_size;
 
