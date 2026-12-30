@@ -10,6 +10,7 @@ int main(int ac, char **av)
 
     stack_a = NULL;
     stack_b = NULL;
+    strat == 0;
     if (ac < 2)
         return (0);
     count = count_args(ac, av);
@@ -20,12 +21,19 @@ int main(int ac, char **av)
     choose_algo(&stack_a, &stack_b, stack_size(stack_a), strat);
 
 
+    // // DEBUGGING
 
-    printf ("%d ", stack_a->val);
-    printf ("%d ", stack_a->next->val);
-    printf ("%d ", stack_a->next->next->val);
-    printf ("%d ", stack_a->next->next->next->val);
-    printf ("%d ", stack_a->next->next->next->next->val);
+    // t_stack *test = stack_a;
+    // while (test)
+    // {
+    //     printf("%d ", test->val);
+    //     test = test->next;
+    // }
+    // printf("\n");
+
+
+    ft_lstclear(stack_a);
+    ft_lstclear(stack_b);
 }
 
 size_t  count_args(int ac, char **av)
@@ -41,6 +49,8 @@ size_t  count_args(int ac, char **av)
     {
         j = 0;
         arr = ft_split(av[i++], ' ');
+        if (!arr[0])
+            faileur();
         while (arr[j])
         {
             count ++;
@@ -86,10 +96,16 @@ void    ft_initialize(int ac, char **av, t_stack **stack_a, int *i)
         {
             if (!ft_valid_number(arr[j]))
             {
-                write (2, "Error\n", 6);
-                exit (EXIT_FAILURE);
+                j = 0;
+                while (arr[j])
+                    free (arr[j++]);
+                free (arr);
+                ft_lstclear (*stack_a);
+                faileur();
             }
-            ft_lstadd_back (&stack_a, ft_newnode(ft_atoi(arr[j++])));
+            ft_lstadd_back (&stack_a, ft_newnode(ft_atoi(arr[j])));
+            free (arr[j++]);
         }
+        free (arr);
     }
 }

@@ -12,3 +12,15 @@ size_t  stack_size(t_stack *stack)
     }
     return (len);
 }
+
+void    ft_lstclear(t_stack *stack)
+{
+    t_stack *temp;
+
+    while (stack)
+    {
+        temp = stack->next;
+        free (stack);
+        stack = temp;
+    }
+}

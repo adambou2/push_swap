@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   validation_two.c                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/26 00:12:24 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/30 17:48:36 by abouhou          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
 int	word_count(char const *s, char c)
@@ -79,7 +67,7 @@ char	**ft_split(char const *s, char c)
 	if (!s)
 		return (NULL);
 	strs = malloc (sizeof(char *) * (word_count(s, c) + 1));
-	if (!str || !*str)
+	if (!strs || !*strs)
 		return (NULL);
 	while (*s)
 	{

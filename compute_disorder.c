@@ -1,26 +1,24 @@
 #include "push_swap.h"
 
-double  compute_disorder(int *stack, size_t size)
+double  compute_disorder(t_stack *stack)
 {
-    size_t  i;
-    size_t  j;
+    t_stack *temp;
     size_t  mistakes;
     size_t  total_pairs;
 
-    i = 0;
     mistakes = 0;
     total_pairs = 0;
-    while (i < size)
+    while (stack)
     {
-        j = i + 1;
-        while (j < size)
+        temp = stack->next;
+        while (temp)
         {
-            total_pairs += 1;
-            if (stack[i] > stack[j])
-                mistakes ++;
-            j++;
+            total_pairs++;
+            if (stack->val > temp->val)
+                mistakes++;
+            temp = temp->next;
         }
-        i++;
+        stack = stack->next;
     }
     if (total_pairs == 0)
         return (0.0);
