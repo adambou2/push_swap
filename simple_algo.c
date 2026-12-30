@@ -28,7 +28,7 @@ void    simple_algo(t_stack **stack_a, t_stack **stack_b, size_t sta_size)
         ft_push_a(stack_a, stack_b);
 }
 
-void    ft_minimum(t_stack **stack_a, size_t *track)
+static void    ft_minimum(t_stack **stack_a, size_t *track)
 {
     size_t  rotations;
     t_stack *temp;
@@ -50,7 +50,7 @@ void    ft_minimum(t_stack **stack_a, size_t *track)
     }
 }
 
-void    three_numbers(t_stack **stack)
+static void    three_numbers(t_stack **stack)
 {
     int x;
     int y;

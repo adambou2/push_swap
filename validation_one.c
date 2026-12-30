@@ -2,22 +2,22 @@
 
 int ft_valid_number(char *str)
 {
-    int i;
+	int i;
 
-    i = 0;
-    while ((str[i] >= 9 && str[i] <= 13) || str[i] == ' ')
-        i++;
-    if (str[i] == '+' || str[i] == '-')
-        i++;
-    if (!str[i])
-        return (0);
-    while (str[i])
-    {
-        if (str[i] > '9' || str[i] < '0')
-            return (0);
-        i++;
-    }
-    return (1);
+	i = 0;
+	while ((str[i] >= 9 && str[i] <= 13) || str[i] == ' ')
+		i++;
+	if (str[i] == '+' || str[i] == '-')
+		i++;
+	if (!str[i])
+		return (0);
+	while (str[i])
+	{
+		if (str[i] > '9' || str[i] < '0')
+			return (0);
+		i++;
+	}
+	return (1);
 }
 
 int	ft_atoi(const char *str)
@@ -48,24 +48,24 @@ int	ft_atoi(const char *str)
 
 void	ft_check_duplicates(t_stack *stack_a)
 {
-    t_stack *head;
-    t_stack *temp;
+	t_stack *head;
+	t_stack *temp;
 
-    head = stack_a;
-    while (head)
-    {
-        temp = head->next;
-        while (temp)
-        {
-            if (head->val == temp->val)
-            {
-                write (2, "Error\n", 6);
-                exit (EXIT_FAILURE);
-            }
-            temp = temp->next;
-        }
-        head = head->next;
-    }
+	head = stack_a;
+	while (head)
+	{
+		temp = head->next;
+		while (temp)
+		{
+			if (head->val == temp->val)
+			{
+				write (2, "Error\n", 6);
+				exit (EXIT_FAILURE);
+			}
+			temp = temp->next;
+		}
+		head = head->next;
+	}
 }
 
 void	faileur(void)

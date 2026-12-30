@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   validation_two.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 18:32:55 by abouhou           #+#    #+#             */
+/*   Updated: 2026/12/30 18:33:21 by abouhou          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-int	word_count(char const *s, char c)
+static int	word_count(char const *s, char c)
 {
 	int	i;
 	int	count;
@@ -21,7 +33,7 @@ int	word_count(char const *s, char c)
 	return (count);
 }
 
-int	word_len(char const *s, char c)
+static int	word_len(char const *s, char c)
 {
 	int	len;
 
@@ -31,7 +43,7 @@ int	word_len(char const *s, char c)
 	return (len);
 }
 
-char	**cleanup(char **strs, int e)
+static char	**cleanup(char **strs, int e)
 {
 	while (e >= 0)
 		free(strs[e--]);
@@ -39,7 +51,7 @@ char	**cleanup(char **strs, int e)
 	return (NULL);
 }
 
-char	*word_fill(char const *s, int len)
+static char	*word_fill(char const *s, int len)
 {
 	char	*word;
 	int		o;
