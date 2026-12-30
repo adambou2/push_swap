@@ -74,10 +74,7 @@ void    ft_strategy_flags(char **av, size_t *count, size_t *strat, int *i)
         else if (!strcmp (av[1], "--adaptive"))
             *strat = 0;
         else
-        {
-            write (2, "Error\n", 6);
-            exit (EXIT_FAILURE);
-        }
+            faileur();
         *i = 2;
         (*count)--;
     }
