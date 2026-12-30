@@ -1,5 +1,17 @@
-#ifndef PUSH_SWAP
-# define PUSH_SWAP
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/26 00:02:50 by abouhou           #+#    #+#             */
+/*   Updated: 2026/12/30 17:47:54 by abouhou          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -36,14 +48,11 @@ int	    ft_atoi(const char *str);
 void	ft_check_duplicates(t_stack *stack_a);
 t_stack *ft_newnode(int val);
 void	ft_lstadd_front(t_stack **lst, t_stack *new);
-void	faileur(void);
-double  compute_disorder(int *stack, size_t size);
-void    ft_lstadd_back(t_stack ***stack, t_stack *new);
-void    simple_algo(t_stack **stack_a, t_stack **stack_b, size_t sta_size);
-void    choose_algo(t_stack **stack_a, t_stack **stack_b, size_t sta_size, size_t strat);
-size_t  stack_size(t_stack *stack);
-void    ft_minimum(t_stack **stack_a, size_t *track);
-size_t  count_args(int ac, char **av);
-
-
+void	ft_lstadd_back(t_stack **stack, t_stack *new);
+void	ft_push_a(t_stack **stack_a, t_stack **stack_b);
+void	ft_push_b(t_stack **stack_b, t_stack **stack_b);
+void	ft_swap_both(t_stack **stack_a, t_stack **stack_b);
+void	ft_rotate_both(t_stack **stack_a, t_stack **stack_b);
+void	ft_reverse_rotate_both(t_stack **stack_a, t_stack **stack_b);
+void	simple_algo(t_stack **stack_a, t_stack **stack_b, size_t size);
 #endif
