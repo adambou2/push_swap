@@ -6,11 +6,19 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 13:33:35 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/30 18:52:18 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/31 08:16:24 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static void	push_to_a(t_stack **stack_a, t_stack **stack_b)
+{
+	while (stack_b)
+	{
+		ft_push_a(stack_a, stack_b);
+	}
+}
 
 void	complex(t_stack **stack_a, t_stack **stack_b)
 {
@@ -36,7 +44,7 @@ void	complex(t_stack **stack_a, t_stack **stack_b)
 				ft_push_b(stack_a, stack_b);
 			i++;
 		}
-		ft_push_a(stack_a, stack_b);
+		push_to_a(stack_a, stack_b);
 		bit++;
 	}
 }

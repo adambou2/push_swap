@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 18:32:55 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/30 18:33:21 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/31 08:31:37 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ char	**ft_split(char const *s, char c)
 	if (!s)
 		return (NULL);
 	strs = malloc (sizeof(char *) * (word_count(s, c) + 1));
-	if (!strs || !*strs)
+	if (!strs)
 		return (NULL);
 	while (*s)
 	{
