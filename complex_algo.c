@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 13:33:35 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/31 08:16:24 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/31 08:41:55 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	push_to_a(t_stack **stack_a, t_stack **stack_b)
 {
-	while (stack_b)
+	while (*stack_b)
 	{
 		ft_push_a(stack_a, stack_b);
 	}
